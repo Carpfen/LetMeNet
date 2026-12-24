@@ -1,0 +1,20 @@
+name: letmenet
+services:
+  letmenet:
+    container_name: letmenet
+    image: node:alpine
+    working_dir: /opt/letmenet
+    ports:
+      - "127.0.0.1:80:80"
+    volumes:
+      - ./entrypoint.sh:/usr/local/bin/entrypoint.sh:ro
+      - ./src:/opt/letmenet/src:ro
+      - ./build.mjs:/opt/letmenet/build.mjs:ro
+      - ./debug.mjs:/opt/letmenet/debug.mjs:ro
+    healthcheck:
+      test: [ "CMD", "wget", "http://127.0.0.1/health", "-qO", "-" ]
+      timeout: 2s
+      retries: 1
+      start_period: 10s
+      start_interval: 1s
+    entrypoint: ["entrypoint.sh"]
